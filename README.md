@@ -11,7 +11,11 @@ The page is styled after Valheim's own crafting menu: the recipe list on the lef
 - **Filter** by category (Weapons, Armor, Food, Meads, and so on), with sub-filters for weapon and armor types.
 - **Star your favorites** with the ☆ next to an item's name. Starred recipes sit at the top of the list, and the big gold star in the corner shows only your favorites.
 - **Save / load** gives you a code to carry your favorites to another browser or device.
-- **Building tab** covers hammer pieces (walls, roofs, furniture, crafting station upgrades, and more).
+- **Three tabs:**
+  - **Cook:** food and mead bases, with filters for "Ready to eat", "Needs cooking after", "Mead base (ferment)" and "Ready to drink".
+  - **Craft:** weapons, armor, shields, ammo, tools, trinkets, bombs, casts, fishing bait and materials.
+  - **Build:** hammer pieces (walls, roofs, furniture, crafting station upgrades, and more).
+- **Tab numbers:** while you search, each tab shows how many matches it has, and your search stays in place when you switch tabs.
 - **Quality buttons** show the upgrade cost for each quality level.
 - **Arrow keys** move up and down the list; press `/` to jump to the search box.
 - **Open on wiki** jumps to that item on the Valheim Fandom wiki.
