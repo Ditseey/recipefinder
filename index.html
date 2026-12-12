@@ -31,6 +31,9 @@
     color:var(--text); font:16px/1.4 var(--body);
     display:flex; justify-content:center; padding:18px 14px;
   }
+  .noicon{display:inline-grid;place-items:center;flex:0 0 auto;border-radius:50%;
+          background:radial-gradient(circle at 40% 35%,#5a4636,#2a1f1c);border:2px solid #8a6a3a;
+          color:var(--gold);font-family:var(--title);text-shadow:1px 1px 0 #000;transform:scale(.8)}
   .spr{display:inline-block;background-image:url(icons.webp);background-repeat:no-repeat;flex:0 0 auto}
 
   /* ---------- the big framed window ---------- */
@@ -262,8 +265,11 @@
   const nounOf = () => st.mode === 'build' ? 'piece' : 'recipe';
   const wiki = n => 'https://valheim.fandom.com/wiki/Special:Search?search=' + encodeURIComponent(n) + '&go=Go';
   const SP = D.sprite;
-  function spr(i, px){
-    if (i === null || i === undefined) return '';
+  function spr(i, px, name){
+    if (i === null || i === undefined) {
+      if (!name) return '';
+      return `<span class="noicon" style="width:${px}px;height:${px}px;font-size:${Math.round(px*.5)}px" title="No icon available">${esc(name.trim()[0] || '?')}</span>`;
+    }
     const k = px / SP.size, x = (i % SP.cols) * px, y = Math.floor(i / SP.cols) * px;
     return `<span class="spr" style="width:${px}px;height:${px}px;background-size:${SP.w*k}px ${SP.h*k}px;background-position:-${x}px -${y}px"></span>`;
   }
@@ -324,7 +330,7 @@
     const rowHTML = (x, i) => {
       const on = favs.has(keyOf(x));
       return `<button class="row${x === st.sel ? ' sel' : ''}" role="option" data-i="${i}" aria-selected="${x === st.sel}">
-        <span class="ic">${spr(x.icon, 40)}</span>
+        <span class="ic">${spr(x.icon, 40, x.name)}</span>
         <span class="nm">${esc(x.name)}${x.amount > 1 ? ' x' + x.amount : ''}</span>
         ${on ? '<span class="fv" aria-label="Favorite">★</span>' : ''}</button>`;
     };
@@ -364,7 +370,7 @@
     d.innerHTML = `
       <button class="btn back" id="back">‹ Back to list</button>
       <div class="dhead">
-        <div class="dico">${spr(x.icon, isNarrow() ? 76 : 100)}</div>
+        <div class="dico">${spr(x.icon, isNarrow() ? 76 : 100, x.name)}</div>
         <h2 class="dtitle">${esc(x.name)}${x.amount > 1 ? `<span class="amt">x${x.amount}</span>` : ''}</h2>
         <button class="favbtn" id="favBtn" aria-pressed="${on}" title="${on ? 'Remove from' : 'Add to'} favorites" aria-label="Favorite">${on ? '★' : '☆'}</button>
       </div>
@@ -377,7 +383,7 @@
       <div class="spacer"></div>
       <div class="slots">
         ${req.map(r => `<button class="slot" data-ing="${esc(r[1])}" title="Show everything that uses ${esc(r[1])}">
-            <span class="sn">${esc(r[1])}</span>${spr(D.ing[r[1]], isNarrow() ? 44 : 52)}<span class="sc">${r[0]}</span></button>`).join('')}
+            <span class="sn">${esc(r[1])}</span>${spr(D.ing[r[1]], isNarrow() ? 44 : 52, r[1])}<span class="sc">${r[0]}</span></button>`).join('')}
       </div>
       <div class="actions">
         <a class="bigbtn" href="${wiki(x.name)}" target="_blank" rel="noopener">Open on Wiki</a>
